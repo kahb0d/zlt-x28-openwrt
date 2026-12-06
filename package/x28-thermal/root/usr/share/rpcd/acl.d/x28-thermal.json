@@ -1,0 +1,11 @@
+{
+	"x28-thermal": {
+		"description": "Show the board's temperatures on Status > Overview (the kernel's thermal zones)",
+		"read": {
+			"file": {
+				"/sys/class/thermal/thermal_zone*/type": [ "read" ],
+				"/sys/class/thermal/thermal_zone*/temp": [ "read" ]
+			}
+		}
+	}
+}

@@ -30,6 +30,20 @@ but it has not been isolated. Whether the fan was running during this reading is
 confirm); a no-fan reading on the native image is still to be taken. The load average sits around 3 while the CPU is idle: three
 vendor kernel threads in uninterruptible sleep ([TESTING 33](TESTING.md)). It does not show up as heat.
 
+## X28 PRO without a fan, 2026-12-06
+
+Read on an X28 PRO (native image `v1.4.0`, built from that unit's own backup; the device tree names the board `Tozed,X28P`), modem registered with data up and the CPU
+about 97 % idle: `soc_max` 69 °C
+in the evening and 44 °C the next morning, `cpu_little0` 67 and 44, `md_4g` 69 and 43, `md_5g` 41, PMIC 68 and 41, power amplifiers 59–60 and 36–37,
+`rf_ntc` 60 and 38 °C. The room temperature was not recorded.
+
+## On the panel
+
+`x28-thermal` puts a **Temperature** block on Status > Overview, after the Storage block: the seven sensors of the tables above plus the
+5G modem (`md_5g`). Each is found by the name the kernel gives its zone, so no board's zone numbers are assumed, and the block refreshes with the
+page (about every 5 s). From 75 C a value is shown warm, from 85 C (the first trip point) hot; a sensor the board does not have, or that cannot
+be read, shows `?`.
+
 ## How it was measured
 
 - **Baseline** was read from the thermal zones on 2026-10-20 (about 04:33 UTC), with the modem registered and

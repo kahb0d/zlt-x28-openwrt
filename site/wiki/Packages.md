@@ -23,6 +23,7 @@ an `.ipk`: paths, modes, versions and dependencies. The image and the signed fee
 | `x28-storage` | Attaches `user_data` as the overlay (about 278 MB); makes `firstboot` clear that overlay; the sysupgrade keep list | `/lib/preinit/79_x28_user_data`, `/sbin/firstboot` |
 | `x28-kmods` | Loads our kernel modules about 30 s after boot, after the boot counter is reset; stops after three unfinished loads in a row | `/etc/init.d/x28-kmods`, lists in `/etc/x28-kmods.d/` |
 | `x28-update` | Update notice on LuCI's Overview and `x28-upgrade` | `/usr/sbin/x28-upgrade`, `/usr/libexec/x28-update-check` |
+| `x28-thermal` | The board's temperatures on Status > Overview, read from the kernel's thermal zones by name and refreshed with the page | `view/status/include/27_temperature.js`, an rpcd ACL |
 
 ## Image-only
 

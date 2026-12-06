@@ -119,7 +119,7 @@ else
 fi
 echo "--- x28-base protects the required packages (#418)"
 if [ -f /pkg/x28-packages.ini ]; then
-	MEMBERS="x28-mipc x28-modem x28-wifi x28-leds x28-bootok x28-dhcp x28-kmods x28-storage luci-proto-x28-mipc x28-switch x28-nrband x28-telephony x28-update"
+	MEMBERS="x28-mipc x28-modem x28-wifi x28-leds x28-bootok x28-dhcp x28-kmods x28-storage luci-proto-x28-mipc x28-switch x28-nrband x28-telephony x28-update x28-thermal"
 	check "x28-base installs" "$(try x28-base)" 0
 	check "  is version $(ver x28-base)" "$(opkg list-installed x28-base | grep -c " - $(ver x28-base)\$")" 1
 	check "  x28-nrband brought /usr/sbin/x28-nrband (executable, an ELF file)" "$([ -x /usr/sbin/x28-nrband ] && head -c 4 /usr/sbin/x28-nrband | tr -d '\177')" ELF

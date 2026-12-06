@@ -66,6 +66,7 @@ jobs:
       - run: sh tests/test_update.sh
       - run: sh tests/test_wget_curl.sh
       - run: node tests/test_update_luci.cjs
+      - run: node tests/test_thermal_luci.cjs
       - run: sh tests/test_user_data.sh
       - run: sh tests/test_firstboot.sh
       - run: sudo apt-get install -y -q lua5.1 && sh tests/test_telephony.sh
