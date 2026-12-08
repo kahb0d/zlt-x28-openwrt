@@ -344,6 +344,10 @@ Network > Switch in LuCI applies on Save & Apply; its 90 s rollback restores the
 old table, but "Apply unchecked" has no net. The LAN IP/netmask is not part of this path. Rollback of a bad table: failsafe
 or serial, or edit `/etc/config/network` over another port and `/etc/init.d/network reload`.
 
+`x28_switch_lights` in the same library pulls GPIO 24 high, which switches the LAN port lights on; stock does the same once
+after boot (its `/etc/tzscript/mt7531_eth_init.sh`). Only the boot script calls it, after `setup_switch` whatever the table's
+result; a network reload still writes no GPIO. A failure is logged, not written to `/tmp/x28-switch.failed`.
+
 **Observed offline checks (2026-10-29):** nine synthetic tests pass (Python 3.9), including the init
 script run against a fake `swconfig` that rejects a wrong switch, a load failure and a drifted table.
 The private output `private/build/native-management-86/` (archive

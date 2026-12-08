@@ -16,7 +16,7 @@ an `.ipk`: paths, modes, versions and dependencies. The image and the signed fee
 | `x28-nrband` | 5G band lock and 5G signal over MIPC (the modem has no AT command for NR bands). Built against the unit's `libmipc_msg.so`, so built locally and pinned by hash | `/usr/sbin/x28-nrband` |
 | `x28-telephony` | Text messages: LuCI pages, phone book, HTTP API, and a service that moves received messages off the SIM | `/usr/sbin/x28-sms`, `/etc/init.d/x28-telephony`, CGI, three LuCI views |
 | `x28-wifi` | netifd wireless handler for the vendor `mt_wifi` driver, region and channel tables, the one-card or two-card profile, the WPS and reset button reader | `/lib/netifd/wireless/mtwifi.sh`, `/sbin/x28-wps`, `/sbin/x28-wifi-l1` |
-| `x28-switch` | Loads the MT7531AE VLAN table so the four LAN sockets work; describes the switch to LuCI | `/etc/init.d/x28-switch`, `/etc/board.json` |
+| `x28-switch` | Loads the MT7531AE VLAN table so the four LAN sockets work, and switches the LAN port lights on at boot; describes the switch to LuCI | `/etc/init.d/x28-switch`, `/lib/network/switch.sh`, `/etc/board.json` |
 | `x28-dhcp` | Restarts `dnsmasq` if it came up without a DHCP range (the PRO's slow bridge) | `/etc/init.d/x28-dhcp`, `/usr/libexec/x28-dhcp-guard` |
 | `x28-leds` | Front LEDs from radio, signal, WAN and Wi-Fi state through the vendor `tz_gpio_leds` driver | `/sbin/x28-leds` |
 | `x28-bootok` | Resets the running slot's boot tries in `misc` after a good boot | `/etc/init.d/x28-bootok` |

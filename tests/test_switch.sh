@@ -23,7 +23,9 @@ get) s=${2#network.}; s=${s%.*}; o=${2##*.}
 esac
 S
 chmod +x "$bin"/*
-export PATH=$bin:$PATH LOG=$d/log TABLE=$d/table
+export PATH=$bin:$PATH LOG=$d/log TABLE=$d/table GPIO_ROOT=$d/gpio
+mkdir -p "$d/gpio/gpio24" "$d/g2"; : > "$d/g2/export"	# an exported GPIO 24, and a class that has none
+logger() { echo "logged: $*" >> "$d/logged"; }
 . "$(dirname "$0")/../package/x28-switch/files/switch.sh"
 run() { : > "$LOG"; setup_switch 2>"$d/err"; }
 t() { : > "$TABLE"; unset SHOWN; for r in "$@"; do echo "$r" >> "$TABLE"; done; }
@@ -45,5 +47,14 @@ t '@switch_vlan[0] 1 1 5t'; export CHIP='switch0 - OTHER'
 unset CHIP
 t '@switch_vlan[0] 1 1 5t'; printf '@switch_vlan[0] 1 2 5t\n' > "$d/shown"; export SHOWN=$d/shown
 ! run && [ -e /tmp/x28-switch.failed ] || { echo "drifted read-back must be flagged"; exit 1; }
+# The LAN port lights: the boot script pulls GPIO 24 high once (stock does the same after boot). Applying the table writes no GPIO.
+[ -e "$d/gpio/export" ] && { echo "applying the table must not write a GPIO"; exit 1; }
+eval "$(sed 's|^\([[:space:]]*\)\.[[:space:]]*/lib/network/switch.sh$|\1:|' "$(dirname "$0")/../package/x28-switch/files/x28-switch.init")"	# start() without sourcing the library
+t '@switch_vlan[0] 1 1 5t'
+start 2>/dev/null && [ ! -e "$d/gpio/export" ] && [ "$(cat "$d/gpio/gpio24/direction")" = out ] && [ "$(cat "$d/gpio/gpio24/value")" = 1 ] || { echo "the boot script must pull an exported GPIO 24 high"; exit 1; }
+export GPIO_ROOT=$d/g2
+start 2>/dev/null; [ "$(cat "$d/g2/export")" = 24 ] && [ "$(tail -n 1 "$d/logged")" = "logged: -t x28-switch LAN port lights: GPIO 24 could not be set" ] || { echo "GPIO 24 must be exported when it is not; one that cannot be set is logged"; exit 1; }
+t '@switch_vlan[0] 1 1 2 4'; export GPIO_ROOT=$d/none
+start 2>/dev/null; [ -e /tmp/x28-switch.failed ] && [ "$(tail -n 1 "$d/logged")" = "logged: -t x28-switch LAN port lights: GPIO 24 could not be set" ] || { echo "the lights are tried even when the table is refused"; exit 1; }
 rm -f /tmp/x28-switch.failed
 echo ok

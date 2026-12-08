@@ -2,7 +2,9 @@
 START=18
 
 # The table itself is /etc/config/network (switch, switch_vlan, switch_port); LuCI edits it, setup_switch applies it.
+# The LAN port lights do not depend on the table, so they are set after it whether it was applied or refused.
 start() {
 	. /lib/network/switch.sh
 	setup_switch
+	x28_switch_lights
 }
